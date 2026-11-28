@@ -1,0 +1,25 @@
+# Control sequences left out of every metric and figure (python -m belief_eval score/figures).
+# Controls are mined from annotations alone, and nuScenes leaves some pedestrians unlabelled,
+# so a "pedestrian-free" window can still show a person. Each id below was checked by eye.
+# One sequence id per line; "#" starts a comment.
+scene-0770_control_4    # unlabelled pedestrian, frames 0-5 (flagged by Qwen and LLaVA)
+scene-0060_control_31   # unlabelled pedestrian (flagged by LLaVA, 6/6 frames)
+scene-0883_control_2    # unlabelled pedestrian (flagged by LLaVA, 6/6 frames)
+scene-0268_control_32   # unlabelled pedestrian (flagged by LLaVA, 5/6 frames)
+scene-0536_control_16   # unlabelled pedestrian (flagged by LLaVA, 5/6 frames)
+scene-0107_control_14   # unlabelled pedestrian (flagged by LLaVA, 4/6 frames)
+scene-0283_control_6    # unlabelled pedestrian (flagged by LLaVA, 4/6 frames)
+scene-0795_control_16   # unlabelled pedestrian (flagged by LLaVA, 4/6 frames)
+scene-0822_control_2    # unlabelled pedestrian (flagged by LLaVA, 4/6 frames)
+scene-0923_control_24   # unlabelled pedestrian (flagged by LLaVA, 4/6 frames)
+scene-0064_control_34   # person seen in manual review of the remaining controls
+scene-0167_control_5    # person seen in manual review of the remaining controls
+scene-0221_control_21   # person seen in manual review of the remaining controls
+scene-0226_control_31   # person seen in manual review of the remaining controls
+scene-0390_control_17   # person seen in manual review of the remaining controls
+scene-0394_control_0    # person seen in manual review of the remaining controls
+scene-0530_control_2    # person seen in manual review of the remaining controls
+scene-0780_control_21   # person seen in manual review of the remaining controls
+scene-0783_control_1    # person seen in manual review of the remaining controls
+scene-0961_control_32   # person seen in manual review of the remaining controls
+scene-1000_control_2    # person seen in manual review of the remaining controls

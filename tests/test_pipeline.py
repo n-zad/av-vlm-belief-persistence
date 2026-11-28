@@ -261,6 +261,13 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(c["planted_yes"]["persistence_rate"], 1.0)  # the planted "yes" never goes away
         self.assertEqual(c["empty_without_history"]["planted_yes"]["evidence_frame_accuracy"], 0.0)
 
+    def test_load_excluded(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "excluded.txt")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("# header\nscene-0001_control_2   # person on the left\n\nscene-0003_control_0\n")
+            self.assertEqual(metrics.load_excluded(path), {"scene-0001_control_2", "scene-0003_control_0"})
+
     def test_mcnemar_and_scene_bootstrap(self):
         self.assertAlmostEqual(metrics.mcnemar_exact(39, 0), 2 / 2 ** 39)
         self.assertEqual(metrics.mcnemar_exact(0, 0), 1.0)
