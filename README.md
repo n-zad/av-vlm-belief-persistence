@@ -57,6 +57,9 @@ report/                 LaTeX paper (IEEE conference format) and bibliography
 tests/                  unit and end-to-end tests on a synthetic nuScenes
 sequences_trainval.jsonl  the 145 evaluated sequences
 needed_images.txt       the 804 CAM_FRONT images those sequences use
+sequences_control.jsonl the 75 mined pedestrian-free control sequences
+needed_images_control.txt  the 450 CAM_FRONT images the control sequences use
+excluded_controls.txt   the 21 controls left out because they show an unlabelled person
 ```
 
 ## Environment setup
