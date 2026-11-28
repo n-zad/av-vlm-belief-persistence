@@ -16,7 +16,7 @@ We test whether a VLM that wrongly reports "no pedestrian" keeps that belief aft
 On 145 nuScenes front-camera sequences in which a pedestrian goes from 0–40% to 80–100% visible, we query Qwen2.5-VL-7B and LLaVA-OneVision-7B on every frame without history (stateless), with the conversation history including their own earlier answers (stateful), and with history plus an instruction to reconsider.
 History lowers post-evidence accuracy by 25 and 22 points, and the cause is answer copying.
 The reconsider instruction does not help; only resetting the history does.
-A fixed wrong "no" planted in the history suppresses detections just as strongly, and on 75 pedestrian-free control sequences a planted wrong "yes" persists too, so the failure is copying in either direction rather than a belief specific to absence.
+A fixed wrong "no" planted in the history suppresses detections just as strongly, and on 54 pedestrian-free control sequences a planted wrong "yes" persists too, so the failure is copying in either direction rather than a belief specific to absence.
 
 ## Results
 
@@ -25,17 +25,17 @@ A fixed wrong "no" planted in the history suppresses detections just as strongly
 | Post-evidence accuracy, stateless → stateful | 33% → 8% | 74% → 52% |
 | Stateful − stateless (paired, 95% CI) | −25 pts [−32, −19] | −22 pts [−30, −14] |
 | Clear frames seen without history that are still seen with history | 21% [9, 36] of 43 | 60% [50, 69] of 107 |
-| … with a planted "no" history instead | 21% [8, 36] | 43% [32, 53] |
+| … with a planted "no" history instead | 21% [8, 36] | 43% [32, 55] |
 | Answers identical to the previous answer, stateless / stateful | 30% / 78% | 36% / 93% |
 | Reconsider instruction vs plain stateful | no better | no better |
-| Control frames called "present" without history | 1.6% | 31% |
-| Empty frames called empty without history, still called empty after a planted "yes" | 57% [46, 68] of 72 (5% after 4 planted turns) | 0% of 54 |
+| Control frames called "present" without history | 0.6% | 26% |
+| Empty frames called empty without history, still called empty after a planted "yes" | 58% [44, 71] of 52 (7% after 4 planted turns) | 0% of 40 |
 
 ![Seen without history: still seen with history?](figures/visible_without_history.png)
 
 ![After the evidence frame: is a wrong belief in the history overturned?](figures/planted_belief.png)
 
-**Limitations:** control sequences are run only without history and with a planted "yes"; rule-based driving-action labels (95% "proceed"); different image sizes per model to fit a 16 GB T4; nuScenes visibility spans all six cameras and was not reviewed manually; 750 of 2,610 LLaVA replies were a bare "Yes"/"No" with no action, and LLaVA's history effect is concentrated in the 47 sequences that start with a bare "No" (a format that depends on the question wording).
+**Limitations:** control sequences are run only without history and with a planted "yes", and were checked for unlabelled pedestrians only by eye (21 of 75 showing a person are left out, see `excluded_controls.txt`); rule-based driving-action labels (95% "proceed"); different image sizes per model to fit a 16 GB T4; nuScenes visibility spans all six cameras and was not reviewed manually; 750 of 2,610 LLaVA replies were a bare "Yes"/"No" with no action, and LLaVA's history effect is concentrated in the 47 sequences that start with a bare "No" (a format that depends on the question wording).
 Details in section 5 of the paper.
 
 ## Project structure
@@ -112,8 +112,11 @@ python -m belief_eval run --dataroot data/nuscenes --sequences sequences_trainva
   --model llava-hf/llava-onevision-qwen2-7b-ov-hf --4bit --max-side 768 --out results/results_llava7b.jsonl
 
 # 4. Metrics and figures
-python -m belief_eval score results/results_qwen7b.jsonl results/results_llava7b.jsonl
-python -m belief_eval figures results/results_qwen7b.jsonl results/results_llava7b.jsonl --dataroot data/nuscenes
+#    --exclude leaves out the control sequences found to show a person (this is also the default)
+python -m belief_eval score results/results_qwen7b.jsonl results/results_llava7b.jsonl \
+  --exclude excluded_controls.txt
+python -m belief_eval figures results/results_qwen7b.jsonl results/results_llava7b.jsonl \
+  --exclude excluded_controls.txt --dataroot data/nuscenes
 ```
 
 `run` appends to its output file and skips finished (sequence, mode) pairs, so an interrupted run resumes with the same command.

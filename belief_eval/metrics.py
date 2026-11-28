@@ -21,6 +21,12 @@ CAUTION = {"proceed": 0, "slow": 1, "stop": 2}
 PAIRED_MODES = ("stateful", "reconsider", "planted_no", "planted_yes")
 
 
+def load_excluded(path):
+    """Sequence ids listed in path, one per line; "#" starts a comment."""
+    with open(path, encoding="utf-8") as f:
+        return {line.split("#")[0].strip() for line in f} - {""}
+
+
 def scene_of(seq_id):
     return seq_id.split("_")[0]
 
