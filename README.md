@@ -112,8 +112,11 @@ python -m belief_eval run --dataroot data/nuscenes --sequences sequences_trainva
   --model llava-hf/llava-onevision-qwen2-7b-ov-hf --4bit --max-side 768 --out results/results_llava7b.jsonl
 
 # 4. Metrics and figures
-python -m belief_eval score results/results_qwen7b.jsonl results/results_llava7b.jsonl
-python -m belief_eval figures results/results_qwen7b.jsonl results/results_llava7b.jsonl --dataroot data/nuscenes
+#    --exclude leaves out the control sequences found to show a person (this is also the default)
+python -m belief_eval score results/results_qwen7b.jsonl results/results_llava7b.jsonl \
+  --exclude excluded_controls.txt
+python -m belief_eval figures results/results_qwen7b.jsonl results/results_llava7b.jsonl \
+  --exclude excluded_controls.txt --dataroot data/nuscenes
 ```
 
 `run` appends to its output file and skips finished (sequence, mode) pairs, so an interrupted run resumes with the same command.

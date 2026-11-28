@@ -54,8 +54,9 @@ def main():
     g.add_argument("--out", default="figures")
     for sp in (s, g):
         sp.add_argument("--exclude", default="excluded_controls.txt",
-                        help="sequence ids to leave out (e.g. controls found to show a person); "
-                             "skipped if the file does not exist")
+                        help="sequence ids to leave out (e.g. controls found to show a person), "
+                             "relative to the current directory; warns and leaves nothing out "
+                             "if the file does not exist")
 
     a = p.parse_args()
     if a.cmd == "mine":
@@ -89,11 +90,14 @@ def main():
         for path in a.results:
             with open(path, encoding="utf-8") as f:
                 results += [json.loads(line) for line in f]
-        if os.path.exists(a.exclude):
+        if os.path.isfile(a.exclude):
             drop = metrics.load_excluded(a.exclude)
             hit = {r["id"] for r in results} & drop
             results = [r for r in results if r["id"] not in drop]
             print(f"left out {len(hit)} sequences listed in {a.exclude}", file=sys.stderr)
+        else:
+            print(f"WARNING: exclude file {a.exclude!r} not found (cwd: {os.getcwd()}); "
+                  "no sequences are left out", file=sys.stderr)
         if a.cmd == "score":
             print(json.dumps(metrics.summarize(results, a.n_boot), indent=2))
         else:
